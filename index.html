@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>圣诞心愿树</title><style>:root{font-family:system-ui,sans-serif;color:#f7f1df;background:#102c25;font-synthesis:none;text-rendering:optimizeLegibility}
+*{box-sizing:border-box}
+body{margin:0;min-width:320px;min-height:100vh;background:radial-gradient(ellipse at 50% 12%,#285044 0%,#173a30 38%,#0b211d 100%);background-attachment:fixed}
+button,input,textarea{font:inherit}
+button{cursor:pointer}
+.page{position:relative;max-width:680px;min-height:100vh;margin:0 auto;padding:22px 20px 36px;overflow:hidden}
+.topbar{display:flex;align-items:center;justify-content:space-between;position:relative;z-index:2}
+.brand{font-size:14px;letter-spacing:.16em;font-weight:700;color:#f7e9c8}
+.brand span{color:#e5b95d;margin-right:7px}
+.pill{font:10px "DM Sans",sans-serif;letter-spacing:.12em;text-transform:uppercase;border:1px solid #78918566;color:#b7c8bb;padding:6px 10px;border-radius:30px}
+.hero{text-align:center;position:relative;padding-top:58px}
+.eyebrow{font:10px "DM Sans",sans-serif;letter-spacing:.24em;color:#d5b76e}
+h1,h2,h3,p{margin-top:0}
+h1{font-family:"Noto Serif SC",serif;font-size:clamp(32px,8vw,48px);line-height:1.35;letter-spacing:.04em;margin:14px 0;color:#fff6df;font-weight:600}
+h1 em{font-style:normal;color:#e9c77b}
+.intro{max-width:440px;margin:0 auto;color:#c4d0c5;font-size:14px;line-height:1.9}
+.tree-art{height:290px;width:280px;position:relative;margin:14px auto 8px;filter:drop-shadow(0 14px 20px #06161066)}
+.tree-layer{position:absolute;left:50%;transform:translateX(-50%);width:0;height:0;border-left:100px solid transparent;border-right:100px solid transparent}
+.layer-one{top:46px;border-bottom:95px solid #2c7252}
+.layer-two{top:100px;border-left-width:122px;border-right-width:122px;border-bottom:112px solid #236344}
+.layer-three{top:160px;border-left-width:145px;border-right-width:145px;border-bottom:112px solid #194d38}
+.tree-star{position:absolute;z-index:3;top:13px;left:calc(50% - 15px);font-size:30px;filter:drop-shadow(0 0 10px #f6d77b)}
+.tree-trunk{position:absolute;top:265px;left:calc(50% - 16px);width:32px;height:29px;background:#805538;border-radius:4px}
+.tree-ground{position:absolute;top:288px;width:100%;text-align:center;color:#c9a967;letter-spacing:8px;font-size:12px}
+.tree-ornament{position:absolute;z-index:4;font-size:20px;filter:drop-shadow(0 2px 3px #10251b)}
+.ornament-0{left:42%;top:75px}.ornament-1{left:59%;top:113px}.ornament-2{left:29%;top:145px}.ornament-3{left:70%;top:177px}.ornament-4{left:45%;top:190px}.ornament-5{left:20%;top:213px}.ornament-6{left:61%;top:239px}.ornament-7{left:38%;top:250px}.ornament-8{left:78%;top:222px}
+.tree-art-small{transform:scale(.8);transform-origin:top center;margin-bottom:-48px}
+.panel{background:#f8f2e4;color:#234237;border:1px solid #e5d7b7;border-radius:22px;padding:25px;box-shadow:0 18px 50px #061b1644}
+.create-panel{max-width:430px;margin:0 auto;text-align:left}
+label{display:block;font-size:12px;font-weight:700;color:#496457;margin:16px 0 8px;letter-spacing:.04em}
+input,textarea{width:100%;border:1px solid #d7d5c7;background:#fffdf7;border-radius:12px;padding:13px 14px;color:#244238;outline:none;font-size:14px}
+input:focus,textarea:focus{border-color:#b28a43;box-shadow:0 0 0 3px #d9bd7540}
+textarea{resize:vertical;line-height:1.7}
+.primary,.secondary,.ghost{width:100%;border:0;border-radius:12px;padding:14px 16px;font-weight:700;font-size:14px;margin-top:16px;transition:.2s}
+.primary{background:#b53e35;color:#fff8e9;box-shadow:0 5px 0 #812b27}
+.primary:hover{background:#c64b40;transform:translateY(-1px)}
+.primary:disabled{opacity:.6;cursor:wait}
+.secondary{background:#e9e1cf;color:#385548;border:1px solid #d8ceb8;margin-top:10px}
+.ghost{background:transparent;color:#587568;border:1px dashed #a8b4a5;margin-top:10px}
+.micro{font-size:11px;line-height:1.6;color:#849187;text-align:center;margin:12px 0 0}
+.tree-page{padding-top:42px}
+.tree-heading{text-align:center}
+.tree-heading h1{font-size:clamp(28px,7vw,40px);margin:9px 0}
+.tree-heading p{font-size:13px;line-height:1.8;color:#c5d0c5;max-width:420px;margin:0 auto}
+.tree-stage{position:relative;margin:4px auto 0;max-width:400px;height:330px}
+.tree-stage .tree-art{margin-top:0}
+.tree-count{position:absolute;right:0;bottom:20px;display:flex;flex-direction:column;align-items:center;color:#d9e0d5;font-size:10px;letter-spacing:.08em}
+.tree-count strong{font:600 27px "DM Sans";color:#f0cf7d}
+.owner-panel,.guest-panel{max-width:480px;margin:0 auto}
+.lock-icon{text-align:center;font-size:34px;margin-bottom:8px}
+.owner-panel h2,.guest-panel h2{font-family:"Noto Serif SC",serif;text-align:center;font-size:22px;color:#29483a;margin-bottom:10px}
+.owner-panel>p,.guest-panel>p{text-align:center;font-size:13px;line-height:1.8;color:#68796e}
+.owner-panel>p strong{color:#a13b32}
+.muted{color:#8c978c!important}
+.button-stack{margin-top:18px}
+.form-title{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+.form-title>span{font-size:30px}
+.form-title h2{text-align:left;margin:0 0 3px}
+.form-title p{font-size:12px;color:#879187;margin:0}
+.emoji-grid{display:grid;gap:8px}
+.avatar-grid{grid-template-columns:repeat(6,1fr)}
+.gift-grid{grid-template-columns:repeat(6,1fr)}
+.emoji-choice{border:1px solid #e1ddcf;background:#fffdf7;border-radius:12px;aspect-ratio:1;display:grid;place-items:center;font-size:23px;transition:.15s}
+.emoji-choice.selected{border:2px solid #b33e35;background:#fff0df;box-shadow:0 0 0 2px #b33e351a}
+.selected-gift{font-size:12px;color:#758277;margin:12px 0 0;text-align:center}
+.selected-gift span{font-size:22px;vertical-align:middle;margin-left:6px}
+.char-count{text-align:right;font-size:10px;color:#99a096;margin-top:5px}
+.messages{margin-top:24px;border-top:1px solid #e1d9c8;padding-top:20px}
+.messages h3{font:600 17px "Noto Serif SC";text-align:center;color:#315443;margin-bottom:15px}
+.message-card{background:#fffdf7;border:1px solid #e9e2d2;border-radius:15px;padding:15px;margin:10px 0}
+.message-top{display:flex;align-items:center;gap:10px}
+.avatar{width:38px;height:38px;background:#f2ead9;border-radius:50%;display:grid;place-items:center;font-size:22px}
+.sender{display:flex;flex-direction:column;gap:3px;flex:1}
+.sender strong{font-size:13px;color:#345344}
+.sender small,.message-date{font-size:10px;color:#9aa095}
+.gift{font-size:23px}
+.message-card p{font-size:14px;line-height:1.8;color:#4b5c51;margin:13px 0 8px;white-space:pre-wrap;overflow-wrap:anywhere}
+.footer-note{text-align:center;color:#82978a;font:9px "DM Sans";letter-spacing:.25em;margin:28px 0 0}
+.toast{position:fixed;z-index:10;left:50%;bottom:24px;transform:translateX(-50%);width:min(90%,440px);padding:12px 16px;border-radius:12px;background:#f8f2e4;color:#315243;font-size:12px;line-height:1.6;text-align:center;box-shadow:0 8px 30px #061b1666}
+.error-toast{background:#fff0e9;color:#9a332a}
+.demo-note{max-width:540px;margin:24px auto 0;text-align:center;color:#91a69a;font-size:10px;line-height:1.7}
+.error-panel{max-width:440px;margin:100px auto;text-align:center}
+.error-panel h2{font-family:"Noto Serif SC";font-size:22px}
+.error-panel p{font-size:13px;color:#6d7c70}
+.big-emoji{font-size:42px}
+.text-link{color:#a53b32;font-size:13px}
+.loading{padding:40vh 0;text-align:center;color:#f5e8c9}
+.snow{position:fixed;pointer-events:none;color:#e8d9a8;opacity:.4;z-index:0}
+.snow-a{top:18%;left:8%;font-size:18px}.snow-b{top:38%;right:7%;font-size:22px}.snow-c{bottom:18%;left:14%;font-size:16px}
+@media(max-width:420px){.page{padding:18px 15px 30px}.hero{padding-top:42px}.panel{padding:20px}.tree-stage{height:315px}.tree-count{right:-3px;bottom:12px}.avatar-grid,.gift-grid{gap:6px}.emoji-choice{border-radius:10px}}
+
+[hidden]{display:none!important}.tree-ornament{font-size:18px}.notice{white-space:pre-wrap;overflow-wrap:anywhere;margin:14px auto;color:#ffe8b7;text-align:center;font-size:14px}.tree-heading h1{overflow-wrap:anywhere}.message-card p{overflow-wrap:anywhere}.linkbox{font-size:12px;word-break:break-all}.emoji-choice{min-width:0}.sender{min-width:0;overflow-wrap:anywhere}button:disabled{opacity:.6}
+</style></head><body><main class="page"><header class="topbar"><div class="brand">✦ 圣诞心愿树</div><span class="pill">CHRISTMAS 2026</span></header><div id="notice" class="notice" role="status"></div><section id="home" class="hero" hidden><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div><h1>把祝福挂上树，<br><em>圣诞节再打开。</em></h1><p class="intro">每一份心意都被封存，等到圣诞节一起拆开。</p><div id="homeTree"></div><form id="create" class="panel create-panel"><label for="title">给你的树起个名字</label><input id="title" maxlength="36" required placeholder="例如：小雪的圣诞树"><button class="primary">🎄 创建我的圣诞树</button></form></section><section id="treePage" class="tree-page" hidden><div class="tree-heading"><div class="eyebrow">A LITTLE CHRISTMAS MAGIC</div><h1 id="treeTitle"></h1><p>把小小的心意挂上圣诞树。</p></div><div class="tree-stage"><div id="treeArt"></div><div class="tree-count"><strong id="count">0</strong><span>份祝福</span></div></div><section id="ownerPanel" class="panel owner-panel" hidden><div class="lock-icon" id="lock">🔒</div><h2 id="ownerTitle">圣诞惊喜正在封存</h2><p>北京时间 12 月 25 日 00:00 开启。</p><button id="share" class="primary">复制访客链接</button><button id="saveOwner" class="secondary">保存主人专属链接</button><button id="refresh" class="secondary">刷新圣诞树</button><button id="open" class="primary" hidden>🎁 开启圣诞树</button><div id="messages"></div><p class="micro">主人链接相当于钥匙，请勿转发给朋友，也不要直接转发当前主人页面；请使用上方“复制访客链接”。</p></section><section id="guestPanel" class="panel guest-panel" hidden><div class="form-title"><span>✉️</span><div><h2>挂上一份祝福</h2><p>写给树主人的圣诞小纸条</p></div></div><form id="giftForm"><label for="content">你的圣诞祝福</label><textarea id="content" rows="4" maxlength="200" required placeholder="愿你……"></textarea><label>选择礼物</label><div id="gifts" class="emoji-grid gift-grid"></div><label>选择你的头像</label><div id="avatars" class="emoji-grid avatar-grid"></div><label for="nickname">你的昵称</label><input id="nickname" required maxlength="20" placeholder="怎么称呼你？"><label for="handle">自定义 ID</label><input id="handle" maxlength="24" placeholder="@你的ID"><button class="primary">🔒 封存我的祝福</button><p class="micro">提交后不能修改，主人只能在圣诞节开启。</p></form><div id="sent" hidden><h2>🎁 祝福已封存</h2><p>你的礼物已经挂在树上啦！</p><button id="again" class="secondary">再留一份祝福</button></div><div id="closed" hidden><h2>🎄 圣诞快乐</h2><p>留言时间已经结束。</p></div></section><a id="newTree" class="secondary" style="display:block;text-align:center;text-decoration:none" href="?">我也要创建一棵树</a></section><div class="footer-note">MADE WITH ♡ FOR CHRISTMAS</div></main><script>
+// 只替换下面两行引号中的内容；不要使用 secret 或 service_role 密钥。
+const SUPABASE_URL = "https://ivrapbgshlvrbogsjcrf.supabase.co";
+const SUPABASE_KEY = "sb_publishable_aZNGExbwkWnj6TzLtEeXcA_IjkNVL2p";
+const $=id=>document.getElementById(id), gifts=['🎁','⭐','❄️','🔔','🧸','🍪','🦌','🧦','🕯️','🎄','🍬','❤️'], avatars=['🐻','🐰','🦊','🐼','🐱','🐸','🐧','🦌','🧑‍🎄','🎅','👼','🐨'];
+let treeId=new URLSearchParams(location.search).get('tree'), owner=new URLSearchParams(location.hash.slice(1)).get('owner'), gift=gifts[0], avatar=avatars[0], submitted=false, pending=false;
+const show=(id,on=true)=>$(id).hidden=!on; const say=t=>$('notice').textContent=t;
+function el(tag,cls,text){let e=document.createElement(tag);if(cls)e.className=cls;if(text!==undefined)e.textContent=text;return e;}
+function draw(id,items){let t=el('div','tree-art');t.append(el('div','tree-star','⭐'),el('div','tree-layer layer-one'),el('div','tree-layer layer-two'),el('div','tree-layer layer-three'),el('div','tree-trunk'));items.slice(0,9).forEach((g,i)=>t.append(el('span','tree-ornament ornament-'+i,g)));t.append(el('div','tree-ground','✦　✧　✦'));$(id).replaceChildren(t);}
+function choose(id,items,initial,callback){items.forEach(g=>{let b=el('button','emoji-choice'+(g===initial?' selected':''),g);b.type='button';b.setAttribute('aria-label',g);b.setAttribute('aria-pressed',String(g===initial));b.onclick=()=>{for(let c of $(id).children){c.classList.remove('selected');c.setAttribute('aria-pressed','false')}b.classList.add('selected');b.setAttribute('aria-pressed','true');callback(g)};$(id).append(b)});}
+async function rpc(name,args){if(!SUPABASE_URL.startsWith('https://')||SUPABASE_KEY.startsWith('YOUR_'))throw Error('网页尚未配置 Supabase 地址和公开密钥。');let h={'apikey':SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;let r=await fetch(SUPABASE_URL.replace(/\/$/,'')+'/rest/v1/rpc/'+name,{method:'POST',headers:h,body:JSON.stringify(args)});let d=await r.json();if(!r.ok)throw Error(d.message||'网络请求失败');return d;}
+function link(privateLink=false){let u=new URL(location.href);u.search='';u.hash='';u.searchParams.set('tree',treeId);if(privateLink)u.hash='owner='+encodeURIComponent(owner);return u.href;}
+async function copy(s){try{await navigator.clipboard.writeText(s);say('链接已复制。')}catch{let field=el('textarea','linkbox');field.value=s;field.readOnly=true;field.rows=3;$('notice').replaceChildren(el('div','','请长按复制以下链接：'),field);field.focus();field.select();}}
+async function run(button,fn){if(pending)return;pending=true;if(button)button.disabled=true;say('');try{await fn()}catch(e){say('操作失败：'+e.message)}finally{pending=false;if(button)button.disabled=false;}}
+async function load(){let [rows,decor]=await Promise.all([rpc('get_tree',{p_tree_id:treeId}),rpc('get_tree_gifts',{p_tree_id:treeId})]);let t=rows[0];if(!t)throw Error('未找到圣诞树，请检查链接。');show('home',false);show('treePage');$('treeTitle').textContent=t.title;$('count').textContent=t.message_count;draw('treeArt',decor.map(m=>m.gift_emoji));show('ownerPanel',!!owner);show('guestPanel',!owner);show('open',!!owner&&t.is_unlocked);$('lock').textContent=t.is_unlocked?'🎉':'🔒';$('ownerTitle').textContent=t.is_unlocked?'圣诞快乐，礼物时间到！':'圣诞惊喜正在封存';show('giftForm',!t.is_unlocked&&!submitted);show('sent',!t.is_unlocked&&submitted);show('closed',t.is_unlocked);}
+$('create').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{let bytes=crypto.getRandomValues(new Uint8Array(32));owner=Array.from(bytes,b=>b.toString(16).padStart(2,'0')).join('');treeId=await rpc('create_tree',{p_title:$('title').value.trim(),p_owner_token:owner});history.replaceState(null,'',link(true));await load();say('树创建成功！请保存主人链接，再将访客链接发给朋友。')})};
+$('giftForm').onsubmit=e=>{e.preventDefault();run(e.submitter,async()=>{await rpc('add_message',{p_tree_id:treeId,p_nickname:$('nickname').value.trim(),p_user_handle:$('handle').value.trim()||'@朋友',p_avatar:avatar,p_gift_emoji:gift,p_content:$('content').value.trim()});submitted=true;$('content').value='';show('giftForm',false);show('sent');say('祝福已封存！');await load()})};
+$('again').onclick=()=>{submitted=false;run($('again'),load)};$('share').onclick=()=>copy(link());$('saveOwner').onclick=()=>copy(link(true));$('refresh').onclick=()=>run($('refresh'),load);$('open').onclick=()=>run($('open'),async()=>{let rows=await rpc('get_tree_messages',{p_tree_id:treeId,p_owner_token:owner});let box=$('messages');box.replaceChildren(el('h3','',`收到 ${rows.length} 份祝福`));for(let m of rows){let card=el('article','message-card'),top=el('div','message-top'),sender=el('div','sender');sender.append(el('strong','',m.nickname),el('small','',m.user_handle));top.append(el('span','avatar',m.avatar),sender,el('span','gift',m.gift_emoji));card.append(top,el('p','',m.content));box.append(card)}say('圣诞快乐！')});
+choose('gifts',gifts,gift,v=>gift=v);choose('avatars',avatars,avatar,v=>avatar=v);draw('homeTree',['🎁','❄️','🔔','🧸','❤️','🍬']);if(treeId)run(null,load);else show('home');
+</script></body></html>
